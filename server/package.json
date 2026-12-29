@@ -1,0 +1,20 @@
+{
+  "name": "ferrazidle-server",
+  "version": "1.0.0",
+  "description": "Steam idling server for the FerrazIdle app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "login": "node login.js",
+    "login:qr": "node login.js qr"
+  },
+  "dependencies": {
+    "qrcode-terminal": "^0.12.0",
+    "steam-session": "^1.9.4",
+    "steam-user": "^5.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  }
+}

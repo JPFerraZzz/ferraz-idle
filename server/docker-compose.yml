@@ -1,0 +1,15 @@
+services:
+  ferrazidle:
+    build: .
+    image: ferrazidle-server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+    ports:
+      # Tailscale IP only. BIND and HOST_PORT come from .env.
+      - "${BIND:?set BIND in .env}:${HOST_PORT:-8788}:8787"
+    volumes:
+      - ./data:/app/data
+    init: true

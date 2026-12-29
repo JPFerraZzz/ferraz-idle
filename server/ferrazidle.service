@@ -1,0 +1,19 @@
+[Unit]
+Description=FerrazIdle (Steam idling server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ferrazidle/server
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=10
+User=ferrazidle
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ferrazidle/server/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
